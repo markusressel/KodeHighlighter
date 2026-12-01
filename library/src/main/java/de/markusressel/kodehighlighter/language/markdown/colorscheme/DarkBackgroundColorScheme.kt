@@ -2,6 +2,7 @@ package de.markusressel.kodehighlighter.language.markdown.colorscheme
 
 import android.graphics.Color
 import android.graphics.Typeface
+import android.text.style.BackgroundColorSpan
 import android.text.style.CharacterStyle
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
@@ -42,6 +43,9 @@ class DarkBackgroundColorScheme : ColorScheme<CharacterStyle> {
             }
             is StrikeRule -> {
                 setOf { ForegroundColorSpan(Color.parseColor("#A1887F")) }
+            }
+            is MarkRule -> {
+                setOf { BackgroundColorSpan(Color.parseColor("#66BB8009")) }
             }
             is ListRule -> {
                 setOf { ForegroundColorSpan(Color.parseColor("#5f84d4")) }

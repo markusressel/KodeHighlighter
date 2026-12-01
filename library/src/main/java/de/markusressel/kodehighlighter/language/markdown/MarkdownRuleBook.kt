@@ -18,6 +18,7 @@ import de.markusressel.kodehighlighter.language.markdown.rule.HorizontalRuleRule
 import de.markusressel.kodehighlighter.language.markdown.rule.ImageLinkRule
 import de.markusressel.kodehighlighter.language.markdown.rule.ItalicRule
 import de.markusressel.kodehighlighter.language.markdown.rule.ListRule
+import de.markusressel.kodehighlighter.language.markdown.rule.MarkRule
 import de.markusressel.kodehighlighter.language.markdown.rule.StrikeRule
 import de.markusressel.kodehighlighter.language.markdown.rule.TaskRule
 import de.markusressel.kodehighlighter.language.markdown.rule.TextLinkRule
@@ -54,6 +55,7 @@ open class MarkdownRuleBook(
         TextLinkRule,
         ImageLinkRule,
         StrikeRule,
+        MarkRule,
         ListRule,
         TaskRule,
         HorizontalRuleRule,

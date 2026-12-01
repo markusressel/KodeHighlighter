@@ -1,6 +1,7 @@
 package de.markusressel.kodehighlighter.core.colorscheme
 
 import android.graphics.Typeface
+import android.text.style.BackgroundColorSpan
 import android.text.style.CharacterStyle
 import android.text.style.ForegroundColorSpan
 import android.text.style.StrikethroughSpan
@@ -23,6 +24,7 @@ import de.markusressel.kodehighlighter.core.rule.TokenType
  * @param italic whether the text is italic
  * @param strikethrough whether the text is struck through
  * @param underline whether the text is underlined
+ * @param background the color behind the text as ARGB, null for none
  */
 data class TokenStyle(
     val color: Long,
@@ -30,6 +32,7 @@ data class TokenStyle(
     val italic: Boolean = false,
     val strikethrough: Boolean = false,
     val underline: Boolean = false,
+    val background: Long? = null,
 )
 
 /**
@@ -80,6 +83,7 @@ private fun TokenStyle.spanStyleFactory(): StyleFactory<SpanStyle> {
         fontWeight = if (bold) FontWeight.Bold else null,
         fontStyle = if (italic) FontStyle.Italic else null,
         textDecoration = if (decorations.isEmpty()) null else TextDecoration.combine(decorations),
+        background = background?.let(::Color) ?: Color.Unspecified,
     )
     return { spanStyle }
 }
@@ -98,5 +102,6 @@ private fun TokenStyle.characterStyleFactories(): Set<StyleFactory<CharacterStyl
         if (typeface != null) add { StyleSpan(typeface) }
         if (strikethrough) add { StrikethroughSpan() }
         if (underline) add { UnderlineSpan() }
+        if (background != null) add { BackgroundColorSpan(background.toInt()) }
     }
 }
