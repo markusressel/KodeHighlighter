@@ -37,6 +37,15 @@ class TokenThemeTest {
         assertEquals(Color(0xFF102030), style.color)
         assertEquals(FontWeight.Bold, style.fontWeight)
         assertEquals(TextDecoration.combine(listOf(TextDecoration.LineThrough, TextDecoration.Underline)), style.textDecoration)
+        assertEquals(Color.Unspecified, style.background)
+    }
+
+    @Test
+    fun `background is drawn behind the text`() {
+        val theme = TokenTheme(0, 0, mapOf(TokenType.HIGHLIGHT to TokenStyle(0xFF102030, background = 0x66BB8009)))
+        val style = theme.spanStyleColorScheme.getStyles(TestRule(TokenType.HIGHLIGHT)).single().invoke()
+
+        assertEquals(Color(0x66BB8009), style.background)
     }
 
     @Test

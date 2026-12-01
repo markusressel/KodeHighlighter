@@ -10,6 +10,8 @@ import de.markusressel.kodehighlighter.language.markdown.rule.HorizontalRuleRule
 import de.markusressel.kodehighlighter.language.markdown.rule.ImageLinkRule
 import de.markusressel.kodehighlighter.language.markdown.rule.ItalicRule
 import de.markusressel.kodehighlighter.language.markdown.rule.ListRule
+import de.markusressel.kodehighlighter.language.markdown.rule.MarkRule
+import de.markusressel.kodehighlighter.language.markdown.rule.StrikeRule
 import de.markusressel.kodehighlighter.language.markdown.rule.TaskRule
 import de.markusressel.kodehighlighter.language.markdown.rule.TextLinkRule
 import de.markusressel.kodehighlighter.testsupport.assertHighlighting
@@ -119,6 +121,58 @@ class MarkdownRuleBookTest {
             TextLinkRule to listOf("[a](b)"),
             ImageLinkRule to listOf("![c](d)"),
             AutolinkRule to listOf("https://e.f/g"),
+        )
+    }
+
+    @Test
+    fun `marked text`() {
+        assertHighlighting(
+            ruleBook,
+            "==a== b ==c d== a==b==c ==x=y== ==\nno== ==no ==",
+            MarkRule to listOf("==a==", "==c d==", "==b==", "==x=y=="),
+        )
+    }
+
+    @Test
+    fun `marked text spans lines, but no blank line`() {
+        assertHighlighting(
+            ruleBook,
+            "==a\nb== ==c\n\nd== ==e\n  \nf==",
+            MarkRule to listOf("==a\nb=="),
+        )
+    }
+
+    @Test
+    fun `runs of three or more equals signs are no mark`() {
+        assertHighlighting(ruleBook, "Title\n=====\n===a=== ====b==== a === b")
+    }
+
+    @Test
+    fun `long marks stay linear`() {
+        val long = "==" + "a=b\n".repeat(50_000) + "c=="
+        assertHighlighting(ruleBook, long, MarkRule to listOf(long))
+        assertHighlighting(ruleBook, "==" + "a=b\n".repeat(50_000))
+    }
+
+    @Test
+    fun `code hides marks`() {
+        assertHighlighting(
+            ruleBook,
+            "`==a==` ==b `c` d==\n```\n==e==\n```",
+            CodeInlineRule to listOf("`==a==`", "`c`"),
+            CodeBlockRule to listOf("```\n==e==\n```"),
+            MarkRule to listOf("==b `c` d=="),
+        )
+    }
+
+    @Test
+    fun `marks next to strikes and bold`() {
+        assertHighlighting(
+            ruleBook,
+            "==~~a~~== **==b==**",
+            MarkRule to listOf("==~~a~~==", "==b=="),
+            StrikeRule to listOf("~~a~~"),
+            BoldRule to listOf("**==b==**"),
         )
     }
 }

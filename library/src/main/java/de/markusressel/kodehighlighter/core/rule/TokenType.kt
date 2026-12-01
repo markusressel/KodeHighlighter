@@ -20,6 +20,7 @@ enum class TokenType {
     STRONG,
     EMPHASIS,
     STRIKETHROUGH,
+    HIGHLIGHT,
     CODE,
     LINK,
     QUOTE,

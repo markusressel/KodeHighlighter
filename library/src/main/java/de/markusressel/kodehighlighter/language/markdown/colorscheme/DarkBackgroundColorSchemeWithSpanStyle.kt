@@ -18,6 +18,7 @@ import de.markusressel.kodehighlighter.language.markdown.rule.HorizontalRuleRule
 import de.markusressel.kodehighlighter.language.markdown.rule.ImageLinkRule
 import de.markusressel.kodehighlighter.language.markdown.rule.ItalicRule
 import de.markusressel.kodehighlighter.language.markdown.rule.ListRule
+import de.markusressel.kodehighlighter.language.markdown.rule.MarkRule
 import de.markusressel.kodehighlighter.language.markdown.rule.StrikeRule
 import de.markusressel.kodehighlighter.language.markdown.rule.TaskRule
 import de.markusressel.kodehighlighter.language.markdown.rule.TextLinkRule
@@ -48,6 +49,9 @@ class DarkBackgroundColorSchemeWithSpanStyle : ColorScheme<SpanStyle> {
             }
             is StrikeRule -> {
                 setOf { SpanStyle(Color(0xFFA1887F)) }
+            }
+            is MarkRule -> {
+                setOf { SpanStyle(background = Color(0x66BB8009)) }
             }
             is ListRule -> {
                 setOf { SpanStyle(Color(0xFF5f84d4)) }

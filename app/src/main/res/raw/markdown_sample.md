@@ -1,6 +1,8 @@
 # KodeHighlighter
 Simple, extendable code highlighting for Spannables on Android.
 
+==Marked text== next to ~~struck~~ and **bold** text, but `==not in code==`.
+
 # Build Status
 
 | Master |
